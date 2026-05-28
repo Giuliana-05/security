@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+
+<html lang="pt-br">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>MFA</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Verificação MFA</h1>
+
+        <form action="/verificar-mfa" method="POST">
+
+            <input
+                type="hidden"
+                name="usuario"
+                value="{{ usuario }}"
+            >
+
+            <input
+                type="number"
+                name="codigo"
+                placeholder="Digite o código MFA"
+                required
+            >
+
+            <button type="submit">
+                Verificar
+            </button>
+
+        </form>
+
+    </div>
+
+</body>
+
+</html>
